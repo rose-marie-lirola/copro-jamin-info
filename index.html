@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>copro-jamin-info</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f6f66}a:hover{color:#164f49}
+html{scroll-behavior:smooth}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.haut{position:fixed;right:22px;bottom:22px;z-index:50;width:48px;height:48px;border-radius:50%;background:#1f6f66;color:#ffffff !important;display:grid;place-items:center;text-decoration:none;font-size:24px;font-weight:700;box-shadow:0 6px 16px rgba(29,42,46,.25);animation:flotte 2.4s ease-in-out infinite}
+.haut:hover{background:#164f49;animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.haut{animation:none}html{scroll-behavior:auto}}
+#sommaire{position:sticky;top:0;z-index:40}
+.tabbar{display:none}
+@media (max-width:700px){
+#sommaire{display:none}
+.haut{display:none !important}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#ffffff;border-top:1px solid #d5dedd;padding:6px 4px calc(6px + env(safe-area-inset-bottom));font-family:'Source Sans 3',system-ui,sans-serif}
+.tabbar>a,.tabbar summary{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;font-size:12px;font-weight:600;color:#1d2a2e !important;text-decoration:none;cursor:pointer;list-style:none}
+.tabbar summary::-webkit-details-marker{display:none}
+.tabbar details{flex:1;display:flex}
+.tabbar details>summary{width:100%}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:#1f6f66;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar details[open] summary{color:#1f6f66 !important}
+.tabbar .panel{position:absolute;right:8px;bottom:calc(100% + 8px);background:#ffffff;border:1px solid #d5dedd;border-radius:12px;box-shadow:0 8px 24px rgba(29,42,46,.18);display:flex;flex-direction:column;min-width:220px;padding:6px}
+.tabbar .panel a{padding:12px 14px;font-size:16px;font-weight:600;color:#1d2a2e !important;text-decoration:none;border-radius:8px}
+.tabbar .panel a:active{background:#dcefeb}
+.tabbar .panel{z-index:2;padding-top:40px}
+.tabbar .scrim{display:none}
+.tabbar details[open] summary{position:relative;z-index:3}
+.tabbar details[open] .scrim{display:block;position:fixed;inset:0;z-index:1;background:rgba(29,42,46,.15)}
+.tabbar .x{position:absolute;top:4px;right:4px;width:36px;height:36px;border:0;background:transparent;font-size:26px;line-height:1;color:#1d2a2e;cursor:pointer;border-radius:8px}
+}
+</style>
+<style>
+@media (max-width:700px){[style*="repeat(3"]{grid-template-columns:1fr!important}h1{font-size:34px!important}}
+</style>
+</head>
+<body>
+<div style="background: #f3f5f4; color: #1d2a2e; font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 17px; line-height: 1.55">
+
+<a href="#sommaire" class="haut" aria-label="Remonter au sommaire" title="Remonter au sommaire">↑</a>
+<header style="background: #ffffff; border-bottom: 1px solid #d5dedd">
+<div style="max-width: 1040px; margin: 0 auto; padding: 40px 24px 28px; display: flex; flex-direction: column; gap: 8px">
+<span style="color: #5b6b70; font-size: 15px; letter-spacing: 0.02em">23 avenue Jamin · 94340 Joinville-le-Pont</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.1">Le conseil syndical vous informe</h1>
+<p style="margin: 0; color: #5b6b70; max-width: 62ch">Ce que fait le conseil syndical, le suivi des incidents, les réunions et l’avancement de la rénovation.</p>
+<span style="color: #5b6b70; font-size: 14px">Dernière mise à jour : 25 décembre 2026</span>
+</div>
+</header>
+
+<nav id="sommaire" aria-label="Sections" style="background: #f3f5f4; border-bottom: 1px solid #d5dedd">
+<div style="max-width: 1040px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 8px">
+<a href="#signaler" style="text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px; background: #1f6f66; color: #ffffff">Signaler un incident</a>
+<a href="#journal" style="text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px; background: #ffffff; color: #1d2a2e; border: 1px solid #d5dedd">Journal du CS</a>
+<a href="#incidents" style="text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px; background: #ffffff; color: #1d2a2e; border: 1px solid #d5dedd">Suivi des incidents</a>
+<a href="#reunions" style="text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px; background: #ffffff; color: #1d2a2e; border: 1px solid #d5dedd">Réunions du CS</a>
+<a href="#equipe" style="text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px; background: #ffffff; color: #1d2a2e; border: 1px solid #d5dedd">Qui fait quoi</a>
+<a href="#participer" style="text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px; background: #ffffff; color: #1d2a2e; border: 1px solid #d5dedd">S'impliquer dans la copro</a>
+<a href="#echanger" style="text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px; background: #ffffff; color: #1d2a2e; border: 1px solid #d5dedd">Échanger</a>
+<a href="suivi.html" style="text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px; background: #1d2a2e; color: #ffffff">Où en sont les dossiers ? →</a>
+</div>
+</nav>
+<nav class="tabbar" aria-label="Navigation">
+<a href="#signaler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>Signaler</a>
+<a href="#journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8"/></svg>Journal</a>
+<a href="#incidents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Incidents</a>
+<a href="suivi.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Dossiers</a>
+<details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>Plus</summary><div class="scrim" onclick="this.closest('details').removeAttribute('open')"></div><div class="panel"><button type="button" class="x" aria-label="Fermer le menu" onclick="this.closest('details').removeAttribute('open')">×</button><a href="#reunions" onclick="this.closest('details').removeAttribute('open')">Réunions du CS</a><a href="#equipe" onclick="this.closest('details').removeAttribute('open')">Qui fait quoi</a><a href="#participer" onclick="this.closest('details').removeAttribute('open')">S'impliquer dans la copro</a><a href="#echanger" onclick="this.closest('details').removeAttribute('open')">Échanger</a></div></details>
+</nav>
+
+<main style="max-width: 1040px; margin: 0 auto; padding: 40px 24px 56px; display: flex; flex-direction: column; gap: 48px">
+<section id="signaler" style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px">Signaler un incident</h2>
+<p style="margin: 0; color: #5b6b70; max-width: 66ch">C'est le syndic qui intervient. Écrivez-lui directement et mettez le conseil syndical en copie. Pour un incident dans les parties communes, nous suivons le dossier et relançons si besoin. Une demande qui ne concerne que votre logement se règle directement avec le syndic.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
+<div style="background: #ffffff; border: 1px solid #d5dedd; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 19px">Ma demande concerne un incident de l'immeuble</h3>
+<p style="margin: 0; font-size: 16px">Un problème dans les parties communes : le syndic intervient, le conseil syndical suit le dossier et relance si besoin. Par exemple :</p>
+<ul style="margin: 0 0 12px; padding-left: 22px; font-size: 16px; display: flex; flex-direction: column; gap: 2px">
+<li>une fuite dans les caves ou l'escalier ;</li>
+<li>une lumière en panne dans le hall ou les couloirs ;</li>
+<li>une porte d'entrée ou un local qui ferme mal.</li>
+</ul>
+<a href="mailto:?subject=Signalement%20d%27incident%20%E2%80%93%2023%20avenue%20Jamin&amp;body=Bonjour%2C%0D%0A%0D%0ALieu%20(escalier%2C%20%C3%A9tage%2C%20partie%20commune)%20%3A%20%0D%0ADepuis%20quand%20%3A%20%0D%0ADescription%20%3A%20%0D%0A%0D%0APhoto%20jointe%20si%20possible.%0D%0A%0D%0ACordialement%2C" style="margin-top: auto; align-self: flex-start; text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 999px; background: #1f6f66; color: #ffffff">Signaler un incident</a>
+<div style="background: #dcefeb; border: 1px solid #8fc2b8; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; color: #1a5c55; font-size: 15px">
+<span>Mail au syndic + conseil syndical</span>
+<span><strong>À :</strong> Cabinet Charpentier. Tapez « charpentier » dans le champ « À ».</span>
+<span><strong>Copie :</strong> Rose-Marie Lirola. Tapez « Lirola » dans le champ « Cc » (copie).</span>
+<span>Le mail du syndic se trouve dans votre extranet et sur vos appels de fonds.</span>
+</div>
+</div>
+<div style="background: #ffffff; border: 1px solid #d5dedd; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 19px">Ma demande est une demande privée</h3>
+<p style="margin: 0; font-size: 16px">Une question qui ne concerne que vous ou votre logement : elle se règle directement avec le syndic. Par exemple :</p>
+<ul style="margin: 0 0 12px; padding-left: 22px; font-size: 16px; display: flex; flex-direction: column; gap: 2px">
+<li>une question sur vos charges ou votre relevé de compte ;</li>
+<li>une demande de document (attestation, PV d'AG) ;</li>
+<li>un changement d'adresse ou de coordonnées.</li>
+</ul>
+<a href="mailto:?subject=Demande%20d%27un%20copropri%C3%A9taire%20%E2%80%93%2023%20avenue%20Jamin&amp;body=Bonjour%2C%0D%0A%0D%0ALot%20ou%20appartement%20%3A%20%0D%0AMa%20demande%20%3A%20%0D%0A%0D%0ACordialement%2C" style="margin-top: auto; align-self: flex-start; text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 999px; background: #1f6f66; color: #ffffff">Écrire au syndic</a>
+<div style="background: #dcefeb; border: 1px solid #8fc2b8; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; color: #1a5c55; font-size: 15px">
+<span>Mail au syndic uniquement.</span>
+<span><strong>À :</strong> Cabinet Charpentier. Tapez « charpentier » dans le champ « À ».</span>
+<span>Le mail du syndic se trouve dans votre extranet et sur vos appels de fonds.</span>
+</div>
+</div>
+<div style="background: #ffffff; border: 1px solid #d5dedd; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 19px">Ma demande s’adresse au conseil syndical</h3>
+<p style="margin: 0 0 12px; font-size: 16px">Vous voulez faire remonter un point au conseil syndical sans passer par le syndic : une question sur un dossier, une idée, un avis avant la prochaine AG.</p>
+<a href="mailto:?subject=Message%20au%20conseil%20syndical%20%E2%80%93%2023%20avenue%20Jamin&amp;body=Bonjour%2C%0D%0A%0D%0AMa%20question%20ou%20ma%20remarque%20%3A%20%0D%0A%0D%0ACordialement%2C" style="margin-top: auto; align-self: flex-start; text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 999px; background: #1f6f66; color: #ffffff">Écrire au conseil syndical</a>
+<div style="background: #dcefeb; border: 1px solid #8fc2b8; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; color: #1a5c55; font-size: 15px">
+<span>Mail au conseil syndical seul.</span>
+<span><strong>À :</strong> Rose-Marie Lirola. Tapez « Lirola » dans le champ « À ».</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="journal" style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px">Journal du conseil syndical</h2>
+<p style="margin: 0; color: #5b6b70">Ce que le conseil syndical a fait, du plus récent au plus ancien.</p>
+<div style="background: #ffffff; border: 1px solid #d5dedd; border-radius: 12px; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
+<span style="flex: 0 0 120px; font-weight: 600; color: #1f6f66">17 décembre 2026</span>
+<div style="flex: 1 1 400px"><strong>Point avec Dorêka, bureau d’assistance à maîtrise d’ouvrage (visio)</strong><br><span style="color: #5b6b70">Point sur la situation de la copropriété et le projet de rénovation.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
+<span style="flex: 0 0 120px; font-weight: 600; color: #1f6f66">8 décembre 2026</span>
+<div style="flex: 1 1 400px"><strong>Réunion d’information sur le fonctionnement de la copropriété</strong><br><span style="color: #5b6b70">17 h.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
+<span style="flex: 0 0 120px; font-weight: 600; color: #1f6f66">5 novembre 2026</span>
+<div style="flex: 1 1 400px"><strong>Salon de la copropriété et de l’habitat</strong><br><span style="color: #5b6b70">Paris, porte de Versailles. Présence d’un membre du conseil syndical.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
+<span style="flex: 0 0 120px; font-weight: 600; color: #1f6f66">27 août 2026</span>
+<div style="flex: 1 1 400px"><strong>Rendez-vous avec Ithaque, bureau d’assistance à maîtrise d’ouvrage</strong><br><span style="color: #5b6b70">Rencontre d’un second bureau d’AMO, pour comparer deux offres.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
+<span style="flex: 0 0 120px; font-weight: 600; color: #1f6f66">17 juillet 2026</span>
+<div style="flex: 1 1 400px"><strong>Réunion avec l’architecte</strong><br><span style="color: #5b6b70">Actualisation de l’estimatif de la rénovation de la copropriété.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
+<span style="flex: 0 0 120px; font-weight: 600; color: #1f6f66">29 juin 2026</span>
+<div style="flex: 1 1 400px"><strong>Webinaire « Découvrez nos secrets pour rester au frais ! » (ALEC MVE)</strong><br><span style="color: #5b6b70">Participation au webinaire sur le confort d’été. <a href="https://www.youtube.com/watch?v=77UIAUhzOW4">Voir la vidéo</a></span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
+<span style="flex: 0 0 120px; font-weight: 600; color: #1f6f66">23 juin 2026</span>
+<div style="flex: 1 1 400px"><strong>Webinaire bâti ancien (ALEC MVE de Lyon)</strong><br><span style="color: #5b6b70">Façades anciennes, enduits à la chaux et stratégies de rénovation énergétique adaptées aux bâtiments en briques.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
+<span style="flex: 0 0 120px; font-weight: 600; color: #1f6f66">16 juin 2026</span>
+<div style="flex: 1 1 400px"><strong>Veille sur le bâti ancien</strong><br><span style="color: #5b6b70">Recensement de ressources (études Hygroba et Humibatex, cahier Briques) et visionnage d’un webinaire sur le bâti ancien.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px">
+<span style="flex: 0 0 120px; font-weight: 600; color: #1f6f66">2 juin 2026</span>
+<div style="flex: 1 1 400px"><strong>Réunion avec MVE / France Rénov’ (visio)</strong><br><span style="color: #5b6b70">Présentation de MVE (mission copropriété). Le volet financier peut être réalisé gratuitement par MVE, qui peut aussi venir sur place. Cahier des charges pour la maîtrise d’œuvre et l’AMO disponible sur Coach Copro.</span></div>
+</div>
+</div>
+</section>
+
+<section id="incidents" style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px">Suivi des incidents</h2>
+<p style="margin: 0; color: #5b6b70">Les 5 derniers incidents suivis par le conseil syndical et leur état. Les noms des déclarants ne sont pas publiés. <a href="suivi.html#incidents">Voir le détail</a></p>
+<div style="overflow-x: auto; background: #ffffff; border: 1px solid #d5dedd; border-radius: 12px">
+<table style="width: 100%; border-collapse: collapse; font-size: 16px">
+<thead>
+<tr style="text-align: left; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #5b6b70">
+<th style="padding: 12px 18px; border-bottom: 1px solid #d5dedd">Incident</th>
+<th style="padding: 12px 18px; border-bottom: 1px solid #d5dedd">Lieu</th>
+<th style="padding: 12px 18px; border-bottom: 1px solid #d5dedd">Signalé le</th>
+<th style="padding: 12px 18px; border-bottom: 1px solid #d5dedd">Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 14px 18px; border-bottom: 1px solid #d5dedd">Nouvelle fuite en cave 11, origine non identifiée</td>
+<td style="padding: 14px 18px; border-bottom: 1px solid #d5dedd">Caves, cave 11</td>
+<td style="padding: 14px 18px; border-bottom: 1px solid #d5dedd">12/09/2026</td>
+<td style="padding: 14px 18px; border-bottom: 1px solid #d5dedd"><span style="font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #dce8f7; color: #22497a; white-space: nowrap">À surveiller</span></td>
+</tr>
+<tr>
+<td style="padding: 14px 18px; border-bottom: 1px solid #d5dedd">Chute de tuiles</td>
+<td style="padding: 14px 18px; border-bottom: 1px solid #d5dedd">Toiture, pignon escalier B</td>
+<td style="padding: 14px 18px; border-bottom: 1px solid #d5dedd">28/08/2026</td>
+<td style="padding: 14px 18px; border-bottom: 1px solid #d5dedd"><span style="font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #dcefeb; color: #1a5c55; white-space: nowrap">Terminé le 23/10/2026</span></td>
+</tr>
+<tr>
+<td style="padding: 14px 18px; border-bottom: 1px solid #d5dedd">Fuite d’une canalisation en fonte</td>
+<td style="padding: 14px 18px; border-bottom: 1px solid #d5dedd">Caves</td>
+<td style="padding: 14px 18px; border-bottom: 1px solid #d5dedd">23/06/2026</td>
+<td style="padding: 14px 18px; border-bottom: 1px solid #d5dedd"><span style="font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #dcefeb; color: #1a5c55; white-space: nowrap">Terminé le 27/08/2026</span></td>
+</tr>
+<tr>
+<td style="padding: 14px 18px; border-bottom: 1px solid #d5dedd">Problème d’aération</td>
+<td style="padding: 14px 18px; border-bottom: 1px solid #d5dedd">Local poubelles</td>
+<td style="padding: 14px 18px; border-bottom: 1px solid #d5dedd">28/04/2026</td>
+<td style="padding: 14px 18px; border-bottom: 1px solid #d5dedd"><span style="font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #eceff1; color: #4a5a61; white-space: nowrap">Sans suite</span></td>
+</tr>
+<tr>
+<td style="padding: 14px 18px">Ampoule allumée nuit et jour (détecteur mal orienté)</td>
+<td style="padding: 14px 18px">Devant le local poubelles</td>
+<td style="padding: 14px 18px">21/04/2026</td>
+<td style="padding: 14px 18px"><span style="font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #dcefeb; color: #1a5c55; white-space: nowrap">Terminé le 07/05/2026</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="reunions" style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px">Réunions du conseil syndical</h2>
+<div style="background: #1f6f66; color: #ffffff; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em">Prochaine réunion</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700">12 janvier 2027</span>
+<span>19 h – 20 h · visio</span>
+<span>Ordre du jour : suivi des dossiers en cours, rénovation de la copropriété.</span>
+</div>
+<div style="background: #ffffff; border: 1px solid #d5dedd; border-radius: 12px; overflow: hidden">
+<div style="padding: 14px 22px; border-bottom: 1px solid #d5dedd; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #5b6b70">Réunions passées</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
+<span style="flex: 0 0 150px; font-weight: 600; color: #1f6f66">17 décembre 2026<br><span style="font-weight: 400; color: #5b6b70; font-size: 15px">18 h</span></span>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 6px"><strong>Réunion du conseil syndical</strong>
+<span>Point général sur la copropriété.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
+<span style="flex: 0 0 150px; font-weight: 600; color: #1f6f66">4 septembre 2026<br><span style="font-weight: 400; color: #5b6b70; font-size: 15px">16 h 30</span></span>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 6px"><strong>Troisième réunion avec l’ALEC MVE : projet de rénovation</strong>
+<span>Avec l’ALEC MVE, l’architecte, le syndic et le conseil syndical.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
+<span style="flex: 0 0 150px; font-weight: 600; color: #1f6f66">27 août 2026<br><span style="font-weight: 400; color: #5b6b70; font-size: 15px">16 h</span></span>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 6px"><strong>Réunion avec Ithaque (AMO)</strong>
+<span>Rendez-vous avec Ithaque, assistant à maîtrise d’ouvrage, pour comparer deux offres d’AMO.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
+<span style="flex: 0 0 150px; font-weight: 600; color: #1f6f66">7 juillet 2026<br><span style="font-weight: 400; color: #5b6b70; font-size: 15px">visio</span></span>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 6px"><strong>Réunion du conseil syndical : annulée</strong>
+<span>Réunion annulée, faute de participants.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
+<span style="flex: 0 0 150px; font-weight: 600; color: #1f6f66">30 juin 2026<br><span style="font-weight: 400; color: #5b6b70; font-size: 15px">20 h · visio</span></span>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 6px"><strong>Réunion du conseil syndical</strong>
+<span>Point d’avancement sur le projet de rénovation énergétique.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
+<span style="flex: 0 0 150px; font-weight: 600; color: #1f6f66">29 juin 2026<br><span style="font-weight: 400; color: #5b6b70; font-size: 15px">19 h · visio</span></span>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 6px"><strong>Deuxième réunion avec l’ALEC MVE</strong>
+<span>Suite des échanges sur le projet de rénovation de la copropriété.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
+<span style="flex: 0 0 150px; font-weight: 600; color: #1f6f66">9 juin 2026<br><span style="font-weight: 400; color: #5b6b70; font-size: 15px">19 h</span></span>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 6px"><strong>Réunion avec Dorêka (AMO)</strong>
+<span>Rendez-vous avec Dorêka, assistant à maîtrise d’ouvrage et expert en subventions.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
+<span style="flex: 0 0 150px; font-weight: 600; color: #1f6f66">2 juin 2026<br><span style="font-weight: 400; color: #5b6b70; font-size: 15px">18 h – 19 h 30 · visio</span></span>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 6px"><strong>Première réunion avec l’ALEC MVE (France Rénov’ – Mission Copropriété)</strong>
+<span>Présentation de MVE. Le volet financier peut être réalisé gratuitement par MVE, qui peut aussi venir sur place. Un cahier des charges pour la maîtrise d’œuvre et l’AMO est disponible sur Coach Copro.</span>
+<span><strong>Prochaines étapes</strong> : rendez-vous avec Dorêka le 9 juin ; webinaire sur le confort d’été le 29 juin.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
+<span style="flex: 0 0 150px; font-weight: 600; color: #1f6f66">26 mai 2026<br><span style="font-weight: 400; color: #5b6b70; font-size: 15px">19 h · visio</span></span>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 6px"><strong>Présentation du projet de rénovation et de son financement</strong>
+<span>Présentation du projet de rénovation énergétique (budget estimé à 1,2 M€). Identification d’un expert en subventions. Préparation des questions sur les aides, les prêts individuels ou collectifs et l’accompagnement au financement.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
+<span style="flex: 0 0 150px; font-weight: 600; color: #1f6f66">5 mai 2026<br><span style="font-weight: 400; color: #5b6b70; font-size: 15px">19 h – 19 h 30 · visio</span></span>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 6px"><strong>Réunion d’urgence du conseil syndical</strong>
+<span>Réunion organisée suite à l’annonce d’un changement de gestionnaires chez le syndic.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px">
+<span style="flex: 0 0 150px; font-weight: 600; color: #1f6f66">28 avril 2026<br><span style="font-weight: 400; color: #5b6b70; font-size: 15px">19 h – 20 h · visio</span></span>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 6px"><strong>Première réunion du conseil syndical de l’année</strong>
+<span>Appel à des copropriétaires volontaires pour aider le CS. Création d’un groupe d’échange du CS. Organisation et conservation des documents du CS. Points de gestion à suivre avant la prochaine AG. Vie de l’immeuble : boîtes aux lettres, local vélos, local poubelles. Préparation de l’AG d’avril 2027.</span></div>
+</div>
+</div>
+</section>
+
+<section id="equipe" style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px">Qui fait quoi</h2>
+<div style="background: #ffffff; border: 1px solid #d5dedd; border-radius: 12px; padding: 24px 30px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px">Syndic : Cabinet Charpentier</h3>
+<span style="color: #5b6b70">7 place Henri IV, Charenton-le-Pont</span>
+<span>Gère l'immeuble au quotidien : entretien, interventions, comptabilité, assemblées générales. Les coordonnées de votre gestionnaire figurent sur vos appels de fonds.</span>
+</div>
+<div style="background: #ffffff; border: 1px solid #d5dedd; border-radius: 12px; padding: 24px 30px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px">
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px">Conseil syndical</h3>
+<span style="color: #5b6b70; font-size: 16px">Assiste et contrôle le syndic pour le compte des copropriétaires</span>
+</div>
+<div style="border-left: 4px solid #1f6f66; padding: 4px 0 4px 20px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #1f6f66">Présidence</span>
+<span><strong style="font-size: 19px">Membre du conseil syndical</strong></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<span style="padding: 10px 18px; border-radius: 999px; background: #dcefeb; font-weight: 600">Rose-Marie Lirola</span>
+<span style="padding: 10px 18px; border-radius: 999px; background: #dcefeb; font-weight: 600">Membre du conseil syndical</span>
+<span style="padding: 8px 16px; border-radius: 999px; background: #dcefeb; border: 2px dashed #1f6f66; font-weight: 600" title="Copropriétaire impliqué">Copropriétaire impliqué</span>
+</div>
+</div>
+<div style="background: #ffffff; border: 1px solid #d5dedd; border-radius: 12px; padding: 24px 30px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px">
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px">Rénovation de la copropriété</h3>
+<span style="color: #5b6b70; font-size: 16px">Suit le projet de rénovation énergétique de l'immeuble</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<span style="padding: 10px 18px; border-radius: 999px; background: #dcefeb; font-weight: 600">Rose-Marie Lirola</span>
+<span style="padding: 10px 18px; border-radius: 999px; background: #dcefeb; font-weight: 600">Copropriétaire impliqué</span>
+</div>
+</div>
+</section>
+
+<section id="participer" style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px">S'impliquer dans la copro</h2>
+<div style="color: #5b6b70; max-width: 66ch; display: flex; flex-direction: column; gap: 8px">
+<span>Vous souhaitez :</span>
+<ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px">
+<li>donner un coup de main sans engagement ?</li>
+<li>rejoindre le conseil syndical ?</li>
+<li>simplement poser une question avant de vous décider ?</li>
+</ul>
+<span>Un peu de temps, c'est déjà beaucoup. Un seul sujet suivi, c'est déjà précieux. Voici qui contacter.</span>
+</div>
+<div style="background: #ffffff; border: 1px solid #d5dedd; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-weight: 600; font-size: 19px">Rose-Marie Lirola, membre du conseil syndical</span>
+<span>Envoyez-lui votre demande par mail : tapez « Lirola » dans le champ « À ».</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 10px">
+<a href="mailto:?subject=S%27impliquer%20dans%20la%20copro%20%E2%80%93%2023%20avenue%20Jamin&amp;body=Bonjour%2C%0D%0A%0D%0AJe%20souhaite%20(gardez%20ce%20qui%20vous%20concerne)%20%3A%0D%0A-%20donner%20un%20coup%20de%20main%20sans%20engagement%0D%0A-%20rejoindre%20le%20conseil%20syndical%0D%0A-%20poser%20une%20question%20%3A%20%0D%0A%0D%0AMes%20disponibilit%C3%A9s%20%3A%20%0D%0A%0D%0ACordialement%2C" style="text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 999px; background: #1f6f66; color: #ffffff">Écrire au conseil syndical</a>
+<span style="color: #5b6b70; font-size: 15px; max-width: 52ch">Ouvre votre messagerie avec un mail prêt.</span>
+</div>
+</div>
+</section>
+
+<section id="echanger" style="background: #ffffff; border: 1px solid #d5dedd; border-radius: 12px; padding: 26px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px">Échanger avec le CS et entre voisins</h2>
+<p style="margin: 0; color: #5b6b70">Questions, avis, sondages : rejoignez la Communauté WhatsApp de l'immeuble. Sans smartphone ? Un mot dans la boîte aux lettres d'un membre du CS suffit.</p>
+<span style="color: #5b6b70; font-size: 15px; font-style: italic">Peut-être à venir.</span>
+</div>
+<a href="#echanger" style="text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 999px; background: #1f6f66; color: #ffffff">Rejoindre la Communauté</a>
+</section>
+
+</main>
+
+<footer style="border-top: 1px solid #d5dedd; color: #5b6b70; font-size: 15px">
+<div style="max-width: 1040px; margin: 0 auto; padding: 22px 24px 34px">Page tenue par le conseil syndical du 23 avenue Jamin. Aucune donnée personnelle n'est publiée sur ce site.<br>Site conçu pour le conseil syndical avec l’assistance de Claude (Anthropic).</div>
+</footer>
+
+</div>
+</body>
+</html>

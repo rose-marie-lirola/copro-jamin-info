@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Où en sont les dossiers de la copropriété ?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: registre de travail, sobre, chaque fait du document gardé tel quel.
+   IDEA: un registre de copropriété avec ses dossiers ouverts et clos, horodatés.
+   PICTURE: une frise des dossiers, chaque barre court du début à la clôture ou à aujourd'hui.
+   COLOUR and TYPE: glace et encre, une couleur par rubrique ; Space Grotesk + Inter.
+   LAYOUT: constat et frise en tête, puis trois rubriques chronologiques, ressources, points à vérifier. */
+:root{color-scheme:light dark;
+--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#ffffff,#0c3142);--ink:light-dark(#06222e,#e3f2f7);--muted:light-dark(#3f5d69,#9fbcc7);--line:light-dark(#b9d7e1,#1d4a5c);
+--inc:light-dark(#d81b63,#ff6fa3);--incs:light-dark(#fde3ee,#4a1430);
+--quo:light-dark(#1f5f8b,#7cc0ee);--quos:light-dark(#dcebf6,#12324a);
+--ren:light-dark(#0b7a5c,#5ed3ad);--rens:light-dark(#d9f1e8,#0e3a30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.chrono{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.chrono svg{width:116px;height:132px;display:block}
+.chrono .hand{transform-origin:60px 74px;animation:chr 12s linear infinite}
+@keyframes chr{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.chrono .hand{animation:none}}
+.chr-i{position:relative}
+.chr-i button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card,transparent);color:var(--ink);font:700 15px/1 Georgia,serif;font-style:italic;cursor:pointer}
+.chr-i .tip{position:absolute;right:0;top:36px;width:260px;padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:13.5px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.18);z-index:20;display:none}
+.chr-i:hover .tip,.chr-i:focus-within .tip,.chr-i.on .tip{display:block}
+@media (max-width:560px){.chr-i .tip{right:auto;left:-120px}}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:700;max-width:20ch}
+.kpi{font:700 clamp(20px,2.4vw,26px)/1.2 "Space Grotesk",Inter,sans-serif;margin:12px 0 0}
+.lede{color:var(--muted);max-width:68ch;margin:14px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.tile{background:var(--card);border-radius:14px;padding:18px 20px;border-top:6px solid var(--c)}
+.tile b{font:700 clamp(30px,4vw,44px)/1 "Space Grotesk",sans-serif;color:var(--c)}
+.tile p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.fig{background:var(--card);border-radius:14px;padding:20px;margin-top:20px}
+.fig h2{font-size:22px;margin-bottom:4px}.fig .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.months{display:grid;grid-template-columns:12em 1fr;font-size:13px;color:var(--muted)}
+.months div{position:relative;height:20px}.months span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.row{display:grid;grid-template-columns:12em 1fr;align-items:center;gap:0;padding:3px 0;border-top:1px solid var(--line)}
+.row .lb{font-size:13px;padding-right:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{position:relative;height:16px}
+.bar{position:absolute;top:2px;height:12px;border-radius:6px;background:var(--c);min-width:6px}
+.bar.open{background:repeating-linear-gradient(90deg,var(--c) 0 10px,transparent 10px 14px);outline:1px solid var(--c)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:22px;height:10px;border-radius:5px;background:var(--quo);vertical-align:middle;margin-right:6px}
+.legend i.o{background:repeating-linear-gradient(90deg,var(--quo) 0 6px,transparent 6px 9px);outline:1px solid var(--quo)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px)}
+nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:9px 16px;border-radius:999px;background:var(--card);min-height:44px;display:flex;align-items:center}
+section{scroll-margin-top:72px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:18px}
+.sec-h h2{font-size:clamp(28px,3.5vw,38px);color:var(--c)}
+.sec-h p{margin:0;color:var(--muted)}
+.list{display:grid;gap:14px}
+.card{background:var(--card);border-radius:14px;padding:18px 20px;display:grid;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.top h3{font-size:19px;font-weight:700}
+.meta{font-size:14px;color:var(--muted);margin-top:4px}
+.badge{flex:none;text-align:right;border-radius:12px;padding:8px 12px;background:var(--s);color:var(--c);min-width:110px}
+.badge b{display:block;font:700 26px/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.badge small{display:block;font-size:12px;font-weight:600;margin-top:3px}
+.badge.flat{background:transparent;outline:1px solid var(--line);color:var(--muted)}
+.badge.flat b{font-size:15px}
+.tag{display:inline-block;margin-top:8px;font:600 14px/1 Inter,sans-serif;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.t-done{background:light-dark(#dcf3e4,#123d26);color:light-dark(#11703a,#7fe0a6)}.t-cours{background:light-dark(#fde6d6,#4a2a14);color:light-dark(#a24a0b,#ffb27a)}.t-att{background:light-dark(#dcebfd,#14304f);color:light-dark(#1559b3,#8cc2ff)}.t-surv{background:light-dark(#ece3fb,#2e1f4d);color:light-dark(#5b2bb0,#c7a9ff)}.t-ss{background:light-dark(#e6eaec,#26343a);color:light-dark(#4a5a61,#b8c7cd)}.t-hors{background:light-dark(#fde0e0,#4d1515);color:light-dark(#b3141b,#ff8f8f)}
+.side{flex:none;display:flex;flex-direction:column;align-items:flex-end}.legend2{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:16px;font-size:14px;color:var(--muted)}.legend2 .tag{margin:0}
+.live b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;margin-right:7px;vertical-align:middle;animation:p 1.6s infinite}
+.af-ok{background:light-dark(#dcebfd,#14304f);color:light-dark(#1559b3,#8cc2ff)}.af-or{background:light-dark(#fde6d6,#4a2a14);color:light-dark(#a24a0b,#ffb27a)}.af-red{background:light-dark(#fde0e0,#4d1515);color:light-dark(#b3141b,#ff8f8f)}
+.withshot{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-start}.ws-steps{flex:1 1 380px}.withshot .shot{flex:0 1 340px}
+.fuch{color:light-dark(#c2187a,#ff7ac8);font-weight:700}.note.fuch{background:light-dark(#fbe3f1,#4a1838)}
+.red{color:light-dark(#b3141b,#ff8f8f);font-weight:600}.note.red.pwarn{font-size:12px;font-weight:400;font-style:italic}.note.red{background:light-dark(#fde0e0,#4d1515)}.legal{border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid;gap:6px}.legal h4{margin:0;font:700 14px/1.3 "Space Grotesk",sans-serif}.legal p{margin:0;font-style:italic;font-size:13px;line-height:1.5}.legal small{color:var(--muted);font-size:13px}
+.badge.done{background:light-dark(#eceff1,#22333b);color:light-dark(#4a5a61,#b8c7cd)}
+.fig-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px}.fig-h button{font:600 14px Inter,sans-serif;padding:10px 16px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.t-af{background:light-dark(#e3e8ef,#283445);color:light-dark(#334155,#c3cfdf)}.t-act{background:light-dark(#e3f6e8,#14361f);color:light-dark(#1d7a3e,#86e0a3)}
+.badge-late{outline:2px solid light-dark(#c81e1e,#ff6b6b);outline-offset:-1px}.is-late{box-shadow:inset 6px 0 0 light-dark(#c81e1e,#ff6b6b)}.late{color:light-dark(#b3141b,#ff8f8f)!important;font-weight:700}
+@keyframes p{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.live b::before{animation:none}}
+ol.steps{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:grid;gap:8px}
+ol.steps li{position:relative;font-size:15.5px}
+ol.steps li::before{content:"";position:absolute;left:-22px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--c)}
+ol.steps strong{white-space:nowrap}
+ol.steps li.gap{color:var(--muted);font-weight:700;letter-spacing:.1em;line-height:1.2}
+ol.steps li.gap::before{top:4px;opacity:.45}
+ul.sb{margin:6px 0 0;padding-left:20px;display:grid;gap:5px;list-style:disc}
+ul.sb li{font-size:15px}
+ul.sb li::before{display:none}
+ul.sb strong{white-space:normal}
+.note{font-size:14px;background:var(--s);border-radius:8px;padding:8px 12px}
+.pairs{display:grid;gap:14px;margin:0}.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.pair figure{align-self:start}.parrow{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font:700 20px/1 system-ui,sans-serif}.parrow::before{content:"→"}@media (max-width:600px){.pair{grid-template-columns:1fr}.parrow{justify-self:center}.parrow::before{content:"↓"}}.pair figure{margin:0}.pair img{width:100%;height:auto;border-radius:10px;display:block}.pair figcaption{font-size:13px;color:var(--muted);margin-top:4px}.pnote{margin:0;font-size:13.5px;font-style:italic;color:var(--muted)}
+.duo{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}.duo figure{margin:0}.duo img{height:340px;width:auto;max-width:100%;border-radius:10px;display:block}.duo figcaption{font-size:13px;color:var(--muted);margin-top:4px;max-width:260px}@media (max-width:600px){.duo img{height:240px}}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,220px));gap:10px;margin:0}.photos figure{margin:0}.photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}.photos figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.intro,.sub{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:10px}.sub{background:light-dark(#f1f4f5,#123b4d);margin-left:clamp(8px,2vw,24px)}.step-n{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:2px}.intro h4,.sub h4{margin:0;font:700 17px/1.2 "Space Grotesk",sans-serif}.sub .badge b{font-size:22px}.sub .badge.done{background:light-dark(#ffffff,#0b2733);outline:1.5px solid light-dark(#7d8b91,#6d8792)}.shot{margin:0}.shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;display:block}.shot figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.res .card h3{font-size:18px;color:var(--ren)}
+.res ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.res li span{color:var(--muted)}
+.todo ul,.check ul{margin:0;padding-left:20px;display:grid;gap:6px}
+footer{color:var(--muted);font-size:14px}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.retour{position:fixed;right:22px;bottom:22px;z-index:50;min-height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg)!important;display:flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:16px;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:flotte 2.4s ease-in-out infinite}
+.retour:hover{animation-play-state:paused;filter:brightness(1.15)}
+@media (prefers-reduced-motion:reduce){.retour{animation:none}}
+@media (max-width:600px){.retour{right:14px;bottom:14px}}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.side{align-items:flex-start}.tiles{grid-template-columns:1fr}.row,.months{grid-template-columns:7em 1fr}.top{flex-direction:column}.badge{text-align:left}}
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<a href="index.html" class="retour" aria-label="Retour à la page Le conseil syndical vous informe" title="Retour à l’accueil">← Retour</a>
+<header class="band"><div class="wrap"><a href="index.html" style="display:inline-block;margin-bottom:10px;font-weight:600;text-decoration:none">← Le conseil syndical vous informe</a><br>
+<div class="hd-top"><h1>Où en sont les dossiers de la copropriété ?</h1><div class="chrono"><svg viewBox="0 0 120 136" role="img" aria-label="Minuteur : 155 heures">
+<rect x="52" y="2" width="16" height="9" rx="2" fill="currentColor"/><rect x="57" y="10" width="6" height="8" fill="currentColor"/>
+<rect x="95" y="20" width="12" height="7" rx="2" transform="rotate(40 101 23)" fill="currentColor"/>
+<circle cx="60" cy="74" r="52" fill="none" stroke="currentColor" stroke-width="6"/>
+<circle cx="60" cy="74" r="48" fill="var(--card,#fff)"/>
+<g stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="60" y1="27" x2="60" y2="33" transform="rotate(0 60 74)"/><line x1="60" y1="27" x2="60" y2="31" transform="rotate(30 60 74)"/><line x1="60" y1="27" x2="60" y2="31" transform="rotate(60 60 74)"/><line x1="60" y1="27" x2="60" y2="33" transform="rotate(90 60 74)"/><line x1="60" y1="27" x2="60" y2="31" transform="rotate(120 60 74)"/><line x1="60" y1="27" x2="60" y2="31" transform="rotate(150 60 74)"/><line x1="60" y1="27" x2="60" y2="33" transform="rotate(180 60 74)"/><line x1="60" y1="27" x2="60" y2="31" transform="rotate(210 60 74)"/><line x1="60" y1="27" x2="60" y2="31" transform="rotate(240 60 74)"/><line x1="60" y1="27" x2="60" y2="33" transform="rotate(270 60 74)"/><line x1="60" y1="27" x2="60" y2="31" transform="rotate(300 60 74)"/><line x1="60" y1="27" x2="60" y2="31" transform="rotate(330 60 74)"/></g>
+<g class="hand"><line x1="60" y1="74" x2="60" y2="34" stroke="#c81e1e" stroke-width="2.5" stroke-linecap="round"/></g>
+<text x="60" y="100" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="24" fill="currentColor" stroke="var(--card,#fff)" stroke-width="5" paint-order="stroke">155 h</text>
+<circle cx="60" cy="74" r="3.2" fill="#c81e1e"/>
+</svg><div class="chr-i"><button type="button" aria-label="Explication du minuteur" aria-describedby="chr-tip" onclick="this.parentNode.classList.toggle('on')">i</button><div class="tip" id="chr-tip" role="tooltip">Temps de travail bénévole de Rose-Marie Lirola pour la copropriété, depuis l’AG du 16 avril 2026. Mis à jour le 19/12/2026.</div></div></div></div>
+<p class="kpi" id="headline"></p>
+<p class="lede">Cette page présente l’avancement des dossiers suivis par le conseil syndical en 2026, en trois rubriques : les incidents dans les parties communes (pannes, fuites, dégradations), la vie courante de la copropriété et le projet de rénovation énergétique de l’immeuble. Dans chaque rubrique, les dossiers sont classés du plus ancien au plus récent, avec leurs dates clés. En haut à droite de chaque dossier, un compteur indique le nombre de jours qu’il a fallu pour le régler, ou depuis combien de jours il est en cours.</p>
+<div class="tiles" id="tiles"></div>
+<div class="legend2"><span class="tag t-done">Terminé</span><span class="tag t-cours">En cours</span><span class="tag t-att">En attente</span><span class="tag t-surv">À surveiller</span><span class="tag t-ss">Sans suite</span></div>
+<div class="fig">
+<div class="fig-h"><h2 id="figh">Dossiers en cours</h2><button type="button" id="figtog" aria-pressed="false">Tout afficher</button></div>
+<p class="sub" id="figsub"></p>
+<div class="months" id="months"></div>
+<div id="rows"></div>
+<div class="legend"><span><i></i>Clos</span><span><i class="o"></i>Encore ouvert (jusqu’à aujourd’hui)</span></div>
+</div>
+</div></header>
+<nav><div class="wrap">
+<a href="index.html">← Accueil</a><a href="#incidents">Incidents</a><a href="#quotidien">Vie courante</a><a href="#renovation">Rénovation énergétique</a><a href="#ressources">Ressources</a>
+</div></nav>
+<main>
+<section id="afaire" hidden class="band" style="--c:var(--ink);--s:var(--quos)"><div class="wrap">
+<div class="sec-h"><h2>À faire</h2><p></p></div>
+<div class="list" id="l-af"></div></div></section>
+<section id="incidents" class="band" style="--c:var(--inc);--s:var(--incs)"><div class="wrap">
+<div class="sec-h"><h2>Incidents</h2><p>Pannes, fuites, dégradations signalées</p></div>
+<div class="list" id="l-inc"></div></div></section>
+<section id="quotidien" class="band" style="--c:var(--quo);--s:var(--quos)"><div class="wrap">
+<div class="sec-h"><h2>Vie courante de la copropriété</h2><p>Assemblée générale, syndic et fonctionnement du conseil syndical</p></div>
+<div class="list" id="l-quo"></div></div></section>
+<section id="renovation" class="band" style="--c:var(--ren);--s:var(--rens)"><div class="wrap">
+<div class="sec-h"><h2>Rénovation énergétique</h2><p>Projet Réno Copro, AMO, architecte, veille technique</p></div>
+<div class="list" id="l-ren"></div>
+
+</div></section>
+<section id="ressources" class="band" style="--c:var(--ren);--s:var(--rens)"><div class="wrap">
+<div class="sec-h"><h2>Ressources rénovation énergétique</h2><p>Liens utiles sur la rénovation énergétique et le bâti ancien</p></div>
+<div class="res" id="res"></div></div></section>
+<section id="verifier" hidden class="band" style="--c:var(--inc);--s:var(--incs)"><div class="wrap">
+<div class="sec-h"><h2>Points à vérifier</h2><p></p></div>
+<div class="card check"><ul id="chk"></ul></div></div></section>
+</main>
+<footer class="band"><div class="wrap">Compteurs calculés à partir de la date du jour de votre appareil. Aucune donnée personnelle n’est publiée sur cette page.<br>Site conçu pour le conseil syndical avec l’assistance de Claude (Anthropic).</div></footer>
+<div id="cz" hidden role="dialog" aria-modal="true" aria-label="Découvrir des matériaux"><div class="cz-box"><button type="button" id="cz-x" aria-label="Fermer">×</button><div class="cz-stage"><button type="button" id="cz-prev" class="cz-nav" aria-label="Photo précédente">‹</button><img id="cz-img" alt=""><button type="button" id="cz-next" class="cz-nav" aria-label="Photo suivante">›</button></div><p id="cz-cap"></p><p id="cz-n"></p></div></div>
+<style>
+.cta{margin-top:12px;font:inherit;font-weight:600;font-size:15px;padding:9px 18px;border-radius:999px;border:0;background:var(--c,#1f6f66);color:#fff;cursor:pointer}
+.cta:hover{filter:brightness(.92)}
+#cz{position:fixed;inset:0;z-index:1001;background:rgba(10,20,25,.9);display:flex;align-items:center;justify-content:center;padding:16px}
+#cz[hidden]{display:none}
+.cz-box{position:relative;width:min(1000px,100%);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cz-stage{display:flex;align-items:center;gap:10px;width:100%;justify-content:center}
+#cz-img{max-width:calc(100% - 110px);max-height:calc(100vh - 170px);object-fit:contain;border-radius:8px}
+.cz-nav{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#1d2a2e;font:700 30px/1 system-ui,sans-serif;cursor:pointer}
+#cz-x{position:absolute;top:-6px;right:0;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#1d2a2e;font:700 26px/1 system-ui,sans-serif;cursor:pointer;z-index:2}
+#cz-cap{margin:0;color:#fff;font-size:15px;text-align:center;max-width:75ch}
+#cz-n{margin:0;color:#c9d3d6;font-size:13px}
+@media (max-width:600px){#cz-img{max-width:calc(100% - 84px)}.cz-nav{width:36px;height:36px;font-size:24px}}
+</style>
+<script>
+{
+const D=[
+{c:'inc',t:"Dalle enfoncée au local poubelles",s:'2026-04-20',e:'2026-05-07',st:'clos',steps:[['20/04/2026','Signalement de la dalle enfoncée devant la porte du local poubelles.'],['25/04/2026','Relance du syndic par le conseil syndical.'],['07/05/2026','Intervention d’une entreprise sur place : dalle réparée sans frais. Dossier clos.']],photos:[['images/dalle-2.jpg','Avant : dalle enfoncée devant la porte du local poubelles'],['images/dalle-1.jpg','Après la réparation']]},
+{c:'inc',t:"Ampoule allumée nuit et jour devant le local poubelles (détecteur mal orienté)",s:'2026-04-21',e:'2026-05-07',st:'clos',steps:[['21/04/2026','Signalement à l’entreprise d’entretien.'],['23/04/2026','Prise de contact avec l’entreprise pour fixer un rendez-vous sur site.'],['07/05/2026','Réglage du détecteur sur place. Résultat insuffisant : l’éclairage extérieur sera repensé dans le projet de rénovation énergétique. Incident clos.']],photos:[['images/ampoule.jpg','Le détecteur du luminaire ouvert pour le réglage']],links:[['Manuel d’utilisation du détecteur','https://media.adeo.com/mkp/13c86713517b525e16d64c222b4a063d/media.pdf']]},
+{c:'inc',t:"Local poubelles : problème d’aération",s:'2026-04-28',e:'2026-05-07',st:'clos',ss:1,steps:[['28/04/2026','Point soulevé en réunion du conseil syndical.'],['07/05/2026','D’après l’entreprise d’entretien, la ventilation (aération haute et trous dans la porte) est conforme au projet de l’architecte. Sans suite.']]},
+{c:'inc',t:"Fuite en cave (canalisation en fonte)",s:'2026-06-23',e:'2026-08-27',st:'clos',steps:[['23/06/2026','Signalement de la fuite dans les caves.'],['24/06/2026','Visite d’un premier plombier pour devis.'],['16/07/2026','Visite d’un second plombier pour devis, afin de comparer les offres ; remise de 15 % négociée par le conseil syndical.'],['Été 2026','Relances du syndic par le conseil syndical.'],['21/08/2026','Création par le syndic du compte du plombier retenu, pour permettre son intervention.'],['27/08/2026','Réparation de la fuite.']]},
+{c:'inc',t:"Toiture : chute de tuiles, pignon escalier B",s:'2026-08-28',e:'2026-10-23',st:'clos',steps:[['28/08/2026','Signalement de chute de tuiles, pignon escalier B.'],['01/10/2026','Relance par le conseil syndical du signalement du 28/08 (chute de tuiles).'],['23/10/2026','Après une tempête : tuiles manquantes et infiltrations d’eau signalées. Intervention en urgence d’une entreprise de couverture le jour même : toiture réparée. Incident clos.']]},
+{c:'inc',duo:[['images/cave11-couloir.jpg','Couloir des caves inondé (12/09/2026)'],['images/cave11-porte.jpg','Porte de la cave 11 et dalle au-dessus (12/09/2026)']],t:"Nouvelle fuite en cave 11, origine non identifiée",s:'2026-09-12',e:'2026-09-13',st:'clos',w:'surv',steps:[['12/09/2026','Fuite constatée en cave 11, origine non identifiée. Passage d’un plombier sur place.']]},
+{c:'quo',t:"Prochaine assemblée générale (avril 2027)",s:'2026-04-28',st:'open',w:'cours',steps:[['28/04/2026','AG prévue entre le 19 et le 23 avril 2027, en fin de journée (18 h – 20 h).']]},
+{c:'quo',t:"Transfert de la gestion de la copropriété : de Vincennes à Charenton-le-Pont",d:'2026-04-30',st:'one',steps:[['30/04/2026','Information du syndic : transfert de la gestion du Cabinet Charpentier de Vincennes au Cabinet Charpentier de Charenton-le-Pont.'],['04/05/2026','Ouverture d’une nouvelle antenne, 7 place Henri IV à Charenton-le-Pont.']]},
+{c:'quo',t:"Local vélos, local poubelles",s:'2026-04-28',st:'open',w:'cours',steps:[['28/04/2026','Sujets suivis par le conseil syndical.']],note:"Le projet de boîtes aux lettres est désormais suivi dans la rubrique Rénovation énergétique (« Remplacement des boîtes aux lettres »)."},
+{c:'quo',t:"Plans d’origine de l’immeuble",d:'2025-11-03',st:'one',steps:[['03/11/2025','Recherche des archives de la copropriété par le conseil syndical.'],['04/10/2026','Règlement des frais d’étude notariale pour obtenir les plans d’origine de l’immeuble.']]},
+{c:'quo',t:"Boîtes aux lettres",s:'2026-04-28',st:'open',w:'attente',steps:[['28/04/2026','Sujet abordé en réunion du conseil syndical ; avis de l’architecte demandé.'],['19/12/2026','Toujours en attente.']],note:"Piste : intégrer le remplacement des boîtes aux lettres au projet de rénovation énergétique. À discuter. Visuels et suivi dans la rubrique Rénovation énergétique (« Remplacement des boîtes aux lettres »)."},
+{c:'quo',t:"Rampe des caves",d:'2026-05-26',st:'todo',steps:[['26/05/2026','Demande d’installation d’une rampe dans les caves, inscrite au tableau de la réunion du conseil syndical.']],note:"Piste : intégrer la rampe des caves au projet de rénovation énergétique. À discuter."},
+{c:'quo',t:"Adhésion du conseil syndical à l’ARC Copro",s:'2026-11-06',st:'active',valid:'2027-10-31',steps:[['06/11/2026','Adhésion du conseil syndical à l’ARC Copro (association de copropriétaires), pour se former et bénéficier de conseils : 243 € par an, du 01/11/2026 au 31/10/2027. Dépense du syndicat des copropriétaires.']],legal:['Article 27 du décret n° 67-223 du 17 mars 1967','« Le conseil syndical peut, pour l’exécution de sa mission, prendre conseil auprès de toute personne de son choix. Il peut aussi, sur une question particulière, demander un avis technique à tout professionnel de la spécialité. Les dépenses nécessitées par l’exécution de la mission du conseil syndical constituent des dépenses courantes d’administration. Elles sont supportées par le syndicat et réglées par le syndic. »','Texte cité d’après les documents de l’ARC et de l’INC ; à vérifier dans sa version en vigueur sur Légifrance.']},
+{c:'ren',t:"Recherche du dernier ravalement (1993)",s:'2025-11-21',e:'2025-12-18',st:'clos',steps:[['21/11/2025','Demande au service urbanisme de la mairie de Joinville-le-Pont.'],['~',''],['~','…'],['18/12/2025','Consultation sur place des archives du ravalement à la mairie ; documents photographiés.']]},
+{c:'ren',t:"Présentation du projet de rénovation aux membres du CS",s:'2026-04-28',e:'2026-05-26',st:'clos',steps:[['28/04/2026','Préparation d’une présentation du projet de rénovation énergétique (rapport de l’architecte et plans).'],['26/05/2026','Présentation du projet aux membres du conseil syndical.']]},
+{c:'ren',t:"Réunion d’information de l’architecte pour tous les copropriétaires",s:'2026-04-28',st:'open',w:'attente',steps:[['28/04/2026','Objectif : organiser une réunion de présentation de la rénovation pour l’ensemble des copropriétaires.'],['20/06/2026','Préparation de l’invitation (visioconférence) et d’un sondage pour fixer la date.'],['19/12/2026','Toujours en attente.']],note:"La réunion n’a pas encore eu lieu. Sa date sera communiquée à tous les copropriétaires."},
+{c:'ren',t:"Remplacement des boîtes aux lettres",pairs:[[['images/bal-hall-actuel.jpg','Hall d’entrée : actuellement'],['images/bal-hall-v1.jpg','Hall d’entrée : proposition V1 (30 boîtes)']],[['images/bal-entree-actuel.jpg','Entrée extérieure : actuellement'],['images/bal-entree-v5.jpg','Entrée extérieure : proposition V5 (32 boîtes)']]],pairNotes:["Attention : la profondeur des boîtes de la proposition V1 n’est pas conforme aux normes. Ce visuel est purement illustratif : le projet des boîtes aux lettres est à revoir avec l’architecte, pour l’intégrer au projet de rénovation énergétique."],pairsNote:"Visuels générés par intelligence artificielle, à titre d’illustration uniquement. Leur réalisation reste soumise à une étude de faisabilité et au respect des normes en vigueur pour les boîtes aux lettres.",s:'2026-04-28',st:'open',w:'cours',steps:[['28/04/2026','Sujet abordé en réunion du conseil syndical ; avis de l’architecte demandé.']]},
+{c:'ren',t:"Rapport du bureau d’études techniques (BET)",s:'2026-05-05',e:'2026-06-03',st:'clos',steps:[['05/05/2026','Rapport du bureau d’études attendu.'],['03/06/2026','Réception de la version mise à jour du rapport d’audit énergétique, à la suite des observations du conseil syndical.']]},
+{c:'ren',t:"Estimatif des aides par lot",s:'2026-05-06',e:'2026-05-26',st:'clos',steps:[['06/05/2026','Demande à l’architecte d’un estimatif des aides financières par lot.'],['26/05/2026','Estimatif reçu.']],note:"Cet estimatif reste indicatif. Les estimatifs exacts des aides par copropriétaire relèvent du rôle de l’assistant à maîtrise d’ouvrage (AMO). Ils sont en attente du vote de l’AMO en assemblée générale, puis des appels d’offres aux entreprises lancés par l’architecte."},
+{c:'ren',t:"Recherche d’un expert en subventions : Dorêka et Ithaque",d:'2026-05-14',e:'2026-05-14',st:'date',steps:[['14/05/2026','Identification d’un expert en subventions (aides régionales, collectives et individuelles).'],['09/06/2026','Premier rendez-vous avec Dorêka, assistant à maîtrise d’ouvrage et expert en subventions (19 h).'],['27/08/2026','Rendez-vous avec Ithaque, second bureau d’AMO, pour comparer deux offres (16 h).'],['17/12/2026','Point en visio avec Dorêka sur la situation de la copropriété et le projet de rénovation.']]},
+{c:'ren',t:"Réunions avec l’ALEC MVE (France Rénov’)",d:'2026-06-02',st:'one',steps:[['02/06/2026','Première réunion en visio avec France Rénov’ – Mission Copropriété (MVE), de 18 h à 19 h 30.'],['Points retenus','Le volet financier peut être réalisé gratuitement par MVE, qui peut aussi venir sur place. Un cahier des charges pour la maîtrise d’œuvre et l’AMO est disponible sur Coach Copro.'],['29/06/2026','Deuxième réunion en visio avec l’ALEC MVE (19 h) : suite des échanges sur le projet de rénovation de la copropriété.'],['04/09/2026','Troisième réunion (16 h 30) pour le projet de rénovation, avec l’ALEC MVE, l’architecte, le syndic et le conseil syndical.'],['22/09/2026','Réunion de restitution de l’analyse du dossier, avec l’ALEC MVE, l’architecte, le syndic et le conseil syndical.']]},
+{c:'ren',t:"Aide Métropole Rénov",s:'2026-06-15',st:'open',w:'cours',steps:[['15/06/2026','Démarches en cours pour obtenir l’aide Métropole Rénov (devis de l’architecte et du bureau d’études).']]},
+{c:'ren',t:"Enduit de façade : composition de l’enduit de 1993",d:'2026-06-15',st:'one',steps:[['15/06/2026','Lecture de la fiche technique sur l’isolation par l’extérieur des murs en pierres, briques pleines et moellons.'],['15/06/2026','Renseignements auprès du fabricant : l’enduit Procalit 2 posé en 1993 contient 50 % de chaux et 50 % de ciment. C’est un enduit bâtard destiné à l’imperméabilisation des façades : il laisse passer une partie de la vapeur d’eau, mais reste à dominante cimentaire, donc nettement moins « respirant » qu’un enduit traditionnel à la chaux hydraulique naturelle (NHL). La version actuelle du même produit contient environ 80 % de chaux.']],links:[['Fiche bâtis anciens (Profeel / Proreno)','https://www.proreno.fr/documents/fiche-solution-profeel-logement-collectif-ite-sur-mur-pierres-briques-pleines-et-moellons'],['Fiche Procalit (Chausson)','https://www.chausson.fr/media/article-document/223832']]},
+{c:'ren',t:"Veille bâti ancien : liens utiles et webinaire",d:'2026-06-16',st:'one',steps:[['16/06/2026','Ajout de liens utiles (études Hygroba et Humibatex, cahier Briques). Visionnage d’un webinaire sur le bâti ancien.']]},
+{c:'ren',t:"Échanges avec l’architecte",d:'2026-06-16',st:'one',steps:[['16/06/2026','Rôle de l’architecte, maîtrise d’œuvre : l’architecte confirme assurer la maîtrise d’œuvre des travaux et la coordination technique des intervenants. Deux missions seront confiées à d’autres cabinets : la coordination sécurité et protection de la santé (SPS), nécessaire quand plusieurs entreprises interviennent, et le contrôle technique, probablement demandé pour l’assurance dommages-ouvrage.'],['17/07/2026','Réunion avec l’architecte : actualisation de l’estimatif de la rénovation de la copropriété.']]},
+{c:'ren',t:"Webinaire bâti ancien (ALEC MVE de Lyon)",d:'2026-06-23',st:'one',steps:[['23/06/2026','Informations techniques sur les façades anciennes, les enduits à la chaux et les stratégies de rénovation énergétique adaptées aux bâtiments en briques.'],['À retenir','Un mur ancien en pierre ou en brique doit pouvoir évacuer l’humidité. Un enduit trop riche en ciment limite cette « respiration » ; le retirer peut alors être pertinent pour assainir le mur. L’isolation par l’extérieur des façades en briques demande une étude attentive.']]},
+{c:'ren',t:"Webinaire ludique « Découvrez nos secrets pour rester au frais ! » (ALEC MVE)",d:'2026-06-29',st:'one',steps:[['29/06/2026','Participation.']],links:[['Vidéo du webinaire (YouTube, chaîne ALEC-MVE)','https://www.youtube.com/watch?v=77UIAUhzOW4']]},
+{c:'ren',t:"Expertise indépendante de la toiture",d:'2026-07-13',st:'drop',steps:[['13/07/2026','Étude d’une mission d’expertise indépendante de la toiture. Après échanges avec l’architecte, la démarche n’a pas été poursuivie.']]},
+{c:'ren',t:"Échange avec une entreprise de façade spécialisée",d:'2026-07-15',st:'one',steps:[['15/07/2026','Échange téléphonique avec une entreprise spécialisée dans la rénovation des façades de copropriété.'],['Ancien enduit','Dès qu’un enduit contient du ciment, il « respire » moins ; le retirer a un coût important. La décision dépend du gain énergétique visé : le scénario 2 de l’étude prévoit un gain de 52 % (toit, plancher, murs, fenêtres).'],['Enduit correcteur thermique','Sa performance isolante est plus faible que celle d’un isolant classique : risque de réduire le gain énergétique global après rénovation.'],['État du mur','Seul un sondage de l’enduit permet de connaître l’état de la brique en dessous. Un enduit visuellement correct peut ne pas laisser passer la vapeur d’eau.'],['Bandeaux','Des traces d’humidité apparaissent au-dessus et au-dessous des bandeaux, non protégés : l’eau s’y arrête et s’infiltre. L’isolation par l’extérieur, avec des bandeaux refaits, devrait régler le problème.'],['Piste','Cartographier l’humidité dans l’immeuble : certains appartements sont-ils plus touchés que d’autres, par exemple le long des bandeaux ?']]},
+{c:'ren',t:"Analyse du dossier par l’ALEC MVE",s:'2026-09-04',e:'2026-09-22',st:'clos',steps:[['04/09 – 22/09/2026','L’ALEC MVE étudie en détail le dossier de rénovation énergétique : projet de l’architecte, dossier de consultation des entreprises et devis d’assistance à maîtrise d’ouvrage (AMO).'],['22/09/2026','Réunion de restitution avec l’ALEC MVE, l’architecte, le syndic et le conseil syndical.']]},
+{c:'ren',t:"Choix de l’assistant à maîtrise d’ouvrage (AMO)",s:'2026-08-27',st:'open',w:'attente',steps:[['27/08/2026','Réunion avec Ithaque, second bureau d’AMO, pour comparer deux offres.'],['28/08/2026','Préparation d’un comparatif des deux offres d’AMO.'],['22/09/2026','Décision de proposer le choix de l’AMO au vote d’une assemblée générale extraordinaire.'],['17/12/2026','Point en visio avec Dorêka, l’un des bureaux d’AMO, sur la situation de la copropriété.']],note:"Le choix de l’AMO sera soumis au vote des copropriétaires en assemblée générale."}
+];
+
+const MAT=[
+['images/mat-1.jpg','Vue d’ensemble : isolants biosourcés, recyclés et minéraux présentés sur un même plateau'],
+['images/mat-2.jpg','Isolant en laine de roche Ecorock Duo – Rockwool (au premier plan, verre cellulaire – Foamglas)'],
+['images/mat-3.jpg','Isolant en textile recyclé Métisse – Le Relais ; laine de verre Lanaé – Isover ; fibre de bois en vrac Steico Zell – Steico'],
+['images/mat-4.jpg','Isolant en fibre de bois semi-rigide Pavaroof WFB – Pavatex (en dessous : ouate de cellulose en vrac)'],
+['images/mat-5.jpg','Isolant en fibre de bois Seminflex+ – Semin : fibres de bois issues de chutes de scieries et de bois d’éclaircies, certifiées PEFC (au-dessus : laine de mouton Belgolan – Woolconcept)'],
+['images/mat-6.jpg','Isolant en fibre de bois Gutex Thermoflex – Gutex : panneau semi-rigide en sapin et épicéa non traité, pour l’isolation entre chevrons et montants bois']
+];
+const R=[
+['Aides et accompagnement',[['France Rénov’','https://france-renov.gouv.fr/'],['Guide des aides financières de l’Anah (février 2026, PDF)','https://www.anah.gouv.fr/sites/default/files/2026-03/202602_guide-aides-financieres_WEB.pdf'],['Val-de-Marne : aides aux travaux d’économie d’énergie','https://www.valdemarne.fr/a-votre-service/habitat/logement/aides-aux-travaux-deconomie-denergie'],['ANIL','https://www.anil.org/'],['MVE : réunions France Rénov’','https://www.agence-mve.org/les-reunions-francerenov/'],['Coach Copro – Agence parisienne du climat','https://www.coachcopro.com/agence-parisienne-du-climat'],['Coach Copro – projets réalisés','https://www.coachcopro.com/projets-realises'],['MOOC Réno Copro','https://www.mooc-batiment-durable.fr/fr/formations/mooc-reno-copro/']]],
+['Bâti ancien, briques et humidité',[['Étude HYGROBA (réhabilitation hygrothermique des parois anciennes)','https://www.rehabilitation-bati-ancien.fr/espace-documentaire/hygroba-etude-la-rehabilitation-hygrothermique-des-parois-anciennes'],['Guides et cahiers HYGROBA (CEREMA)','https://doc.cerema.fr/search.aspx?SC=DEFAULT&QUERY=hygroba&QUERY_LABEL=#/Search/(query:(CloudTerms:!(),ForceSearch:!t,Grid:!n,InitialSearch:!t,Page:0,PageRange:3,QueryGuid:\'\',QueryString:\'cahier%20hygroba\',ResultSize:-1,ScenarioCode:DEFAULT,ScenarioDisplayMode:display-standard,SearchContext:0,SearchGridFieldsShownOnResultsDTO:!(),SearchLabel:\'\',SearchTerms:hygroba,TemplateParams:(Scenario:\'\',Scope:Default,Size:!n,Source:\'\',Support:\'\',UseCompact:!f),UseSpellChecking:!n),sst:4))'],['Cahier HYGROBA n° 2 : murs en brique (notre immeuble)','https://doc.cerema.fr/Default/doc/SYRACUSE/598887/hygroba-etude-de-la-rehabilitation-hygrothermique-des-parois-anciennes-cahier-n-2-murs-en-brique-de-'],['Étude HUMIBATEX (désordres causés par l’humidité)','https://www.cerema.fr/fr/actualites/projet-humibatex-comment-predire-desordres-causes-humidite'],['Fiche Profeel : ITE sur murs en pierres, briques pleines et moellons','https://www.proreno.fr/documents/fiche-solution-profeel-logement-collectif-ite-sur-mur-pierres-briques-pleines-et-moellons'],['Fiche enduit Procalit (Chausson)','https://www.chausson.fr/media/article-document/223832'],['Vidéo YouTube (sans titre dans le document)','https://www.youtube.com/watch?v=1axZVWsn0qQ']]],
+['Confort d’été',[['RITE (CEREMA) : risque d’inconfort thermique d’été','https://www.cerema.fr/fr/actualites/rite-outil-evaluation-du-risque-inconfort-thermique-ete'],['CREATIV : confort thermique et qualité de l’air en vague de chaleur','https://www.cerema.fr/fr/actualites/creativ-confort-thermique-qualite-air-vague-chaleur'],['Confort d’été dans l’habitat après rénovation (PDF)','https://www.enviroboite.net/IMG/pdf/2102_confort_ete_reno_lf_v1.pdf'],['Rafraîchissement passif et confort d’été (Batylab, PDF)','https://www.batylab.bzh/wp-content/uploads/rafraichissement-passif-et-confort-dete-panorama-de-solutions-pour-ladaptation-du-batiment-au-changement-climatique.pdf'],['CEREMA, adaptation au changement climatique (application p. 8, PDF)','https://www.cerema.fr/system/files/documents/2020/07/dp_adaptationcc-juin2020-web_0.pdf']]],
+['Données, études et thèses',[['Évaluation de la performance globale des bâtiments rénovés depuis 1 à 3 ans (Profeel / Proreno, PDF)','https://www.proreno.fr/pdf?file=https://media.proreno.fr/storage/media/shares/pdf/00018/PROFEEL_QSE_Rappor_Panel2.pdf&id=16&page=24&title=Evaluation+de+la+performance+globale+des+b%C3%A2timents+r%C3%A9nov%C3%A9s+depuis+1+%C3%A0+3+ans&thumbnail=img/shares/thumbs/mockup/evaluation-de-la-performance-globale-des-batiments-renoves-depuis-1-a-3-ans.png'],['Go Rénove : DPE de l’immeuble et du quartier','https://gorenove.fr/'],['Thermographie aérienne Paris Est Marne (Institut Paris Région)','https://www.institutparisregion.fr/amenagement-et-territoires/#.filtre-information-geographique-et-3d'],['Effinergie : résultats du projet Perf in Mind II','https://www.effinergie.org/web/les-actualites/toute-l-actu/3712-publication-des-resultats-du-projet-perf-in-mind-ii'],['Étude 2025 : effets de l’isolation thermique sur la consommation réelle (pas de lien dans le document)',''],['Thèse 2024 : optimisation énergétique dans la rénovation (capteurs dans 67 logements, matrice de décision)','https://theses.hal.science/tel-04689679v1'],['Thèse 2025 : efficacité énergétique et innovation, les insuffisances (aléa moral)','https://bdr.parisnanterre.fr/theses/internet/2025/2025PA100017/2025PA100017.pdf'],['PREBAT 2012–2019 : bâtiments démonstrateurs basse consommation (caméra thermique)','https://doc.cerema.fr/Default/doc/SYRACUSE/593041'],['CEREMA : projet stratégique 2025–2028','https://www.cerema.fr/system/files?file=documents/2025/01/vf-projet_strategique_2025-2028.pdf'],['Boussole de la résilience','https://doc.cerema.fr/Default/doc/SYRACUSE/809/la-boussole-de-la-resilience-reperes-pour-la-resilience-territoriale?_lg=fr-FR'],['Cours Joan Gaudin : bâtiment bioclimatique (PDF)','https://www.lab-recherche-environnement.org/wp-content/uploads/20220914-seminaire-bioclimatique-sobrietev41.pdf']]],
+['Matériaux & Innovations technologiques',[['« Bientôt de l’électricité dans nos fenêtres ? » : verre transparent qui produit de l’électricité à partir de la lumière infrarouge (CNRS Le journal, 10/12/2026)','https://lejournal.cnrs.fr/articles/bientot-de-lelectricite-dans-nos-fenetres']],'mat']
+];
+
+const CHK=()=>[];
+
+const NAME={inc:'Incident',quo:'Vie courante',ren:'Rénovation'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
+const todayU=()=>{const n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())};
+const days=(a,b)=>Math.round((b-a)/864e5);
+const fr=s=>{const[y,m,d]=s.split('-');return d+'/'+m+'/'+y};
+const key=x=>x.s||x.d;
+const jl=n=>n+(n>1?' jours':' jour');
+
+function badge(x){
+  const T=todayU();
+  if(x.st==='active'){const n=days(T,P(x.valid));return `<div class="badge"><small>Valable encore</small><b>${jl(n)}</b><small>jusqu’au ${fr(x.valid)}</small></div>`}
+  if(x.af){const n=days(T,P(x.af));const cls=n<=0?'af-red':n<=30?'af-or':'af-ok';return `<div class="badge ${cls}"><small>${n>0?'Échéance dans':'Échéance dépassée de'}</small><b>${jl(Math.abs(n))}</b><small>le ${fr(x.af)}</small></div>`}
+  if(x.sum){const n=x.sub.reduce((a,u)=>a+days(P(u.s),P(u.e)),0);return `<div class="badge done"><small>Total des ${x.sub.length} étapes</small><b>${jl(n)}</b><small>${x.sub.map(u=>days(P(u.s),P(u.e))).join(' + ')} jours · du ${fr(x.s)} au ${fr(x.e)} : ${jl(days(P(x.s),P(x.e)))} calendaires</small></div>`}
+  if(x.st==='clos'){const n=days(P(x.s),P(x.e));return `<div class="badge done"><small>${x.ss?'Clos en':x.c==='inc'?'Résolu en':'Clos en'}</small><b>${jl(n)}</b><small>${fr(x.s)} → ${fr(x.e)}${x.conf?' · à confirmer':''}</small></div>`}
+  if(x.st==='open'){const n=days(P(x.s),T);return `<div class="badge live${late(x)?' badge-late':''}"><small>En cours depuis</small><b>${jl(n)}</b><small>depuis le ${fr(x.s)}</small>${late(x)?'<small class="late">+ de 1 mois calendaire</small>':''}</div>`}
+  const f=x.st==='date'?['Terminé le '+fr(x.e),'durée non calculable']:x.st==='nosuite'?['Sans suite le '+fr(x.e),'durée non calculable']:x.st==='month'?['Clos en '+(x.lbl||''),'jour non précisé']:x.st==='done'?['Terminé','date non précisée']:x.st==='todo'?['Pas commencé','']:x.st==='drop'?['Non poursuivi','date non précisée']:['Ponctuel',''];
+  return `<div class="badge flat"><b>${f[0]}</b>${f[1]?`<small>${f[1]}</small>`:''}</div>`;
+}
+const late=x=>false;const late_=x=>{if(x.w!=='attente'||!x.s||x.e)return false;const[y,m,d]=x.s.split('-').map(Number);return todayU()>Date.UTC(y,m,d)};
+function tag(x){
+  if(x.af)return '<span class="tag t-af">À faire</span>';
+  if(x.st==='active')return '<span class="tag t-act">Active</span>';
+  if(x.ss)return '<span class="tag t-ss">Sans suite</span>';
+  if(x.w==='surv')return '<span class="tag t-surv">À surveiller</span>';
+  if(['clos','date','done','month','nosuite','drop'].includes(x.st))return '<span class="tag t-done">Terminé</span>';
+  if(x.st!=='open')return '';
+  const n=days(P(x.s),todayU());
+  if(x.w==='surv')return '<span class="tag t-surv">À surveiller</span>';
+  return x.w==='attente'?'<span class="tag t-att">En attente</span>':'<span class="tag t-cours">En cours</span>';
+}
+const rt=t=>esc(t).replace(/\[\[r:(.*?)\]\]/g,'<span class="red">$1</span>').replace(/\[\[f:(.*?)\]\]/g,'<span class="fuch">$1</span>');
+const aid=t=>'d-'+t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+const stl=a=>{const g=[];a.forEach(s=>{if(/\d/.test(s[0])||s[0]==='~'||!g.length)g.push([s,[]]);else g[g.length-1][1].push(s)});return `<ol class="steps">${g.map(([s,k])=>s[0]==='~'?`<li class="gap" aria-hidden="true">${s[1]?esc(s[1]):'&nbsp;'}</li>`:`<li><strong>${rt(s[0])}</strong> · ${rt(s[1])}${k.length?`<ul class="sb">${k.map(b=>`<li><strong>${rt(b[0])} :</strong> ${rt(b[1])}</li>`).join('')}</ul>`:''}</li>`).join('')}</ol>`};
+const shots=a=>a?a.map(f=>`<figure class="shot"><a href="${esc(f[0])}" title="Ouvrir en grand"><img src="${esc(f[0])}" alt="${esc(f[1])}" loading="lazy"></a><figcaption>${esc(f[1])} · cliquer pour agrandir</figcaption></figure>`).join(''):'';
+function subc(u,i,N){const open=!u.e;const n=days(P(u.s),open?todayU():P(u.e));const bd=open?`<div class="side"><div class="badge live${late(u)?' badge-late':''}"><small>En attente depuis</small><b>${jl(n)}</b><small>depuis le ${fr(u.s)}</small>${late(u)?'<small class="late">+ de 1 mois calendaire</small>':''}</div><span class="tag t-att">En attente</span></div>`:`<div class="badge done"><small>Clos en</small><b>${jl(n)}</b><small>${fr(u.s)} → ${fr(u.e)}</small></div>`;return `<div class="sub${late(u)?' is-late':''}"><div class="top"><div>${N>1?`<span class="step-n">Étape ${i+1} sur ${N}</span>`:''}<h4>${esc(u.t)}</h4></div>${bd}</div>${stl(u.steps)}${shots(u.shots)}${u.note?`<div class="note">${esc(u.note)}</div>`:''}</div>`}
+function card(x){
+  const mid=x.mid?`<div class="note">Du signalement à l’intervention : ${jl(days(P(x.s),P(x.mid)))}.</div>`:'';
+  const pr=x.pairs?`<div class="pairs">${x.pairs.map((p,i)=>`<div class="pair">${p.map(f=>`<figure><a href="${esc(f[0])}"><img src="${esc(f[0])}" alt="${esc(f[1])}" loading="lazy"></a><figcaption>${esc(f[1])}</figcaption></figure>`).join('<span class="parrow" aria-hidden="true"></span>')}</div>${x.pairNotes&&x.pairNotes[i]?`<p class="note red pwarn" style="margin:0">${esc(x.pairNotes[i])}</p>`:''}`).join('')}${x.pairsNote?`<p class="pnote">${esc(x.pairsNote)}</p>`:''}</div>`:'';
+  const duo=x.duo?`<div class="duo">${x.duo.map(f=>`<figure><a href="${esc(f[0])}"><img src="${esc(f[0])}" alt="${esc(f[1]||'Photo')}" loading="lazy"></a>${f[1]?`<figcaption>${esc(f[1])}</figcaption>`:''}</figure>`).join('')}</div>`:'';
+  const ph=x.photos?`<div class="photos">${x.photos.map(f=>`<figure><img src="${esc(f[0])}" alt="${esc(f[1])}" loading="lazy"><figcaption>${esc(f[1])}</figcaption></figure>`).join('')}</div>`:'';
+  const lk=x.links?`<div class="links">${x.links.map(l=>`<a href="${esc(l[1])}">${esc(l[0])}</a>`).join('')}</div>`:'';
+  return `<article class="card${late(x)?' is-late':''}" id="${aid(x.t)}"><div class="top"><div><h3>${esc(x.t)}</h3>${x.sub_t?`<div class="meta" style="color:var(--ink);font-weight:600">${esc(x.sub_t)}</div>`:''}<div class="meta">${x.who?(x.whoLbl?esc(x.whoLbl)+' : ':x.who.includes(',')?'Référents : ':'Référent : ')+esc(x.who):'&nbsp;'}</div></div><div class="side">${badge(x)}${tag(x)}</div></div>
+${x.intro?`<div class="intro"><h4>${esc(x.intro[0])}</h4>${stl(x.intro[1])}</div>`:''}${x.steps&&x.shots&&!x.sub?`<div class="withshot"><div class="ws-steps">${stl(x.steps)}</div>${shots(x.shots)}</div>`:`${x.steps?stl(x.steps):''}${x.sub?x.sub.map((u,i)=>subc(u,i,x.sub.length)).join(''):''}${shots(x.shots)}`}${pr}${duo}${ph}${mid}${lk}${x.f28?'<div class="note fuch"><span class="fuch">Statut au 28/04/2026 : à mettre à jour.</span></div>':''}${x.note?`<div class="note${x.noteRed?' red':''}">${esc(x.note)}</div>`:''}${x.legal?`<div class="legal"><h4>Base légale : ${esc(x.legal[0])}</h4><p>${esc(x.legal[1])}</p><small>${esc(x.legal[2])}</small></div>`:''}</article>`;
+}
+function render(){
+  const T=todayU();
+  document.getElementById('l-af').innerHTML=D.filter(x=>x.af).sort((a,b)=>P(a.af)-P(b.af)).map(card).join('');
+  for(const c of ['inc','quo','ren']){
+    document.getElementById('l-'+c).innerHTML=D.filter(x=>x.c===c&&!x.af).sort((a,b)=>P(key(a))-P(key(b))).map(card).join('');
+  }
+  const cnt=c=>{const L=D.filter(x=>x.c===c&&!x.af);return{all:L.length,open:L.filter(x=>x.st==='open').length,clos:L.filter(x=>x.st==='clos').length}};
+  const lab={inc:['Incidents','--inc'],quo:['Vie courante','--quo'],ren:['Rénovation énergétique','--ren']};
+  const AF=D.filter(x=>x.af).sort((a,b)=>P(a.af)-P(b.af));
+  const afN=AF.length?days(T,P(AF[0].af)):0;
+  const afC=afN<=0?'#b3141b':afN<=30?'#c2570c':'#1559b3';
+  const afTile=AF.length?`<a class="tile" href="#afaire" style="--c:${afC};text-decoration:none"><b>${AF.length}</b><p><strong style="color:var(--ink)">À faire</strong> · prochaine échéance le ${fr(AF[0].af)} (${afN>0?'dans '+jl(afN):'dépassée'})</p></a>`:'';
+  document.getElementById('tiles').innerHTML=afTile+Object.keys(lab).map(c=>{const k=cnt(c);return `<a class="tile" href="#${c==='inc'?'incidents':c==='quo'?'quotidien':'renovation'}" style="--c:var(${lab[c][1]});text-decoration:none"><b>${k.all}</b><p><strong style="color:var(--ink)">${lab[c][0]}</strong> · ${k.open} en cours, ${k.clos} clos avec durée</p></a>`}).join('');
+  const open=D.filter(x=>x.st==='open').sort((a,b)=>P(a.s)-P(b.s));
+  const old=open[0];
+  document.getElementById('headline').textContent=`${open.length} dossiers encore ouverts, le plus ancien depuis ${jl(days(P(old.s),T))}`;
+  const S=D.filter(x=>x.s&&(x.st==='open'||(showAll&&x.st==='clos'))).sort((a,b)=>P(a.s)-P(b.s));
+  const t0=P('2025-12-01'),span=T-t0;
+  const pct=v=>Math.max(0,Math.min(100,(v-t0)/span*100));
+  document.getElementById('figsub').textContent=`${S.length} dossiers ${showAll?'ouverts et clos':'encore ouverts'}, du 01/12/2025 à aujourd’hui (${new Date(T).toLocaleDateString('fr-FR',{timeZone:'UTC'})}).`;
+  const ms=[];for(let y=2025,m=11;;){const u=Date.UTC(y,m,1);if(u>T)break;if(m%2===1||m===11)ms.push(`<span style="left:${pct(u)}%">${new Date(u).toLocaleDateString('fr-FR',{month:'short',timeZone:'UTC'})}</span>`);m++;if(m>11){m=0;y++}}
+  document.getElementById('months').innerHTML=`<span></span><div>${ms.join('')}</div>`;
+  document.getElementById('rows').innerHTML=S.map(x=>{const a=pct(P(x.s)),b=x.e?pct(P(x.e)):100;return `<div class="row" style="--c:var(--${x.c})"><span class="lb" title="${esc(x.t)}">${esc(x.t)}</span><div class="track"><span class="bar${x.st==='open'?' open':''}" style="left:${a}%;width:${Math.max(b-a,.6)}%" title="${esc(NAME[x.c]+' · '+x.t)}"></span></div></div>`}).join('');
+}
+document.getElementById('res').innerHTML=R.map(g=>`<div class="card"><h3>${esc(g[0])}</h3><ul>${g[1].map(l=>l[1]?`<li><a href="${esc(l[1])}">${esc(l[0])}</a></li>`:`<li><span>${esc(l[0])}</span></li>`).join('')}</ul>${g[2]==='mat'?'<button type="button" class="cta" id="mat-open">Découvrir des matériaux →</button>':''}</div>`).join('');
+{const cz=document.getElementById('cz'),ci=document.getElementById('cz-img'),cc=document.getElementById('cz-cap'),cn=document.getElementById('cz-n');let k=0;
+const show=n=>{k=(n+MAT.length)%MAT.length;ci.src=MAT[k][0];ci.alt=MAT[k][1];cc.textContent=MAT[k][1];cn.textContent=(k+1)+' / '+MAT.length};
+const open=()=>{show(0);cz.hidden=false;document.body.style.overflow='hidden';document.getElementById('cz-next').focus()};
+const close=()=>{cz.hidden=true;document.body.style.overflow=''};
+const b=document.getElementById('mat-open');if(b)b.addEventListener('click',open);
+document.getElementById('cz-prev').addEventListener('click',e=>{e.stopPropagation();show(k-1)});
+document.getElementById('cz-next').addEventListener('click',e=>{e.stopPropagation();show(k+1)});
+document.getElementById('cz-x').addEventListener('click',close);
+cz.addEventListener('click',e=>{if(e.target===cz)close()});
+document.addEventListener('keydown',e=>{if(cz.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});
+let x0=null;ci.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});ci.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(k+(d<0?1:-1));x0=null});}
+document.getElementById('chk').innerHTML=CHK().map(t=>`<li>${t}</li>`).join('');document.getElementById('verifier').hidden=!CHK().length;
+let showAll=false;
+document.getElementById('figtog').addEventListener('click',e=>{showAll=!showAll;e.currentTarget.textContent=showAll?'Ouverts seulement':'Tout afficher';document.getElementById('figh').textContent=showAll?'Tous les dossiers':'Dossiers en cours';e.currentTarget.setAttribute('aria-pressed',showAll);render()});
+render();
+let last=todayU();
+const tick=setInterval(()=>{const n=todayU();if(n!==last){last=n;render()}},60000);
+}
+</script>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Image agrandie"><button type="button" id="lb-x" aria-label="Fermer">×</button><img id="lb-img" alt=""><p id="lb-cap"></p></div>
+<style>
+#lb{position:fixed;inset:0;z-index:1000;background:rgba(10,20,25,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:10px;cursor:zoom-out}
+#lb[hidden]{display:none}
+#lb img{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#lb p{margin:0;color:#fff;font-size:15px;text-align:center;max-width:70ch}
+#lb-x{position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1d2a2e;font:700 28px/1 system-ui,sans-serif;cursor:pointer}
+</style>
+<script>
+(()=>{const lb=document.getElementById('lb'),im=document.getElementById('lb-img'),cap=document.getElementById('lb-cap');
+const close=()=>{lb.hidden=true;im.removeAttribute('src');document.body.style.overflow=''};
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const img=a.querySelector('img');if(!img||a.closest('#lb'))return;
+e.preventDefault();im.src=a.getAttribute('href')||img.src;im.alt=img.alt;cap.textContent=img.alt||'';lb.hidden=false;document.body.style.overflow='hidden';document.getElementById('lb-x').focus()});
+lb.addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()});})();
+</script>
+</body>
+</html>
