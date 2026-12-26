@@ -44,14 +44,14 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 .hd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .chrono{display:flex;align-items:center;gap:10px;flex:0 0 auto}
 .chrono svg{width:116px;height:132px;display:block}
-.chrono .hand{transform-origin:60px 74px;animation:chr 12s linear infinite}
-@keyframes chr{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.chrono .hand{animation:none}}
 .chr-i{position:relative}
 .chr-i button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card,transparent);color:var(--ink);font:700 15px/1 Georgia,serif;font-style:italic;cursor:pointer}
 .chr-i .tip{position:absolute;right:0;top:36px;width:260px;padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:13.5px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.18);z-index:20;display:none}
-.chr-i:hover .tip,.chr-i:focus-within .tip,.chr-i.on .tip{display:block}
-@media (max-width:560px){.chr-i .tip{right:auto;left:-120px}}
+.chr-i.on .tip{display:block}
+.chr-i .tip{padding-right:46px}
+.chr-i .chr-x{position:absolute;top:2px;right:2px;width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:inherit;font:700 22px/1 system-ui,sans-serif}
+.chr-i .chr-x:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+@media (max-width:700px){.hd-top{flex-direction:column}.chr-i .tip{right:auto;left:-120px}}
 header h1{font-size:clamp(32px,5vw,50px);font-weight:700;max-width:20ch}
 .kpi{font:700 clamp(20px,2.4vw,26px)/1.2 "Space Grotesk",Inter,sans-serif;margin:12px 0 0}
 .lede{color:var(--muted);max-width:68ch;margin:14px 0 0}
@@ -144,7 +144,7 @@ footer{color:var(--muted);font-size:14px}
 <g class="hand"><line x1="60" y1="74" x2="60" y2="34" stroke="#c81e1e" stroke-width="2.5" stroke-linecap="round"/></g>
 <text x="60" y="100" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="24" fill="currentColor" stroke="var(--card,#fff)" stroke-width="5" paint-order="stroke">155 h</text>
 <circle cx="60" cy="74" r="3.2" fill="#c81e1e"/>
-</svg><div class="chr-i"><button type="button" aria-label="Explication du minuteur" aria-describedby="chr-tip" onclick="this.parentNode.classList.toggle('on')">i</button><div class="tip" id="chr-tip" role="tooltip">Temps de travail bénévole de Rose-Marie Lirola pour la copropriété, depuis l’AG du 16 avril 2026. Mis à jour le 19/12/2026.</div></div></div></div>
+</svg><div class="chr-i"><button type="button" aria-label="Explication du minuteur" id="chr-b" aria-expanded="false" aria-controls="chr-tip">i</button><div class="tip" id="chr-tip"><button type="button" class="chr-x" id="chr-x" aria-label="Fermer">×</button>Temps de travail bénévole de Rose-Marie Lirola pour la copropriété, depuis l’AG du 16 avril 2026. Mis à jour le 19/12/2026.</div></div></div></div>
 <p class="kpi" id="headline"></p>
 <p class="lede">Cette page présente l’avancement des dossiers suivis par le conseil syndical en 2026, en trois rubriques : les incidents dans les parties communes (pannes, fuites, dégradations), la vie courante de la copropriété et le projet de rénovation énergétique de l’immeuble. Dans chaque rubrique, les dossiers sont classés du plus ancien au plus récent, avec leurs dates clés. En haut à droite de chaque dossier, un compteur indique le nombre de jours qu’il a fallu pour le régler, ou depuis combien de jours il est en cours.</p>
 <div class="tiles" id="tiles"></div>
@@ -353,6 +353,20 @@ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return
 e.preventDefault();im.src=a.getAttribute('href')||img.src;im.alt=img.alt;cap.textContent=img.alt||'';lb.hidden=false;document.body.style.overflow='hidden';document.getElementById('lb-x').focus()});
 lb.addEventListener('click',close);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()});})();
+</script>
+<script>
+(()=>{const b=document.getElementById('chr-b'),w=b.parentNode,x=document.getElementById('chr-x');
+const set=o=>{w.classList.toggle('on',o);b.setAttribute('aria-expanded',o)};
+b.addEventListener('click',()=>set(!w.classList.contains('on')));
+x.addEventListener('click',()=>{set(false);b.focus()});
+document.addEventListener('click',e=>{if(!w.contains(e.target))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();
+/* Aiguille du minuteur : un tour en 12 s, sans animation CSS ; un pas par seconde si les animations sont réduites */
+(()=>{const h=document.querySelector('.chrono .hand'),m=matchMedia('(prefers-reduced-motion:reduce)');
+const put=()=>{const s=Date.now()/1000%12;h.setAttribute('transform','rotate('+((m.matches?Math.floor(s):s)*30).toFixed(1)+' 60 74)')};
+const loop=()=>{put();if(!m.matches)requestAnimationFrame(loop)};
+loop();setInterval(put,250);
+if(m.addEventListener)m.addEventListener('change',loop);})();
 </script>
 </body>
 </html>

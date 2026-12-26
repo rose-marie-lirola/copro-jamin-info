@@ -39,7 +39,7 @@ html{scroll-behavior:smooth}
 .haut{display:none !important}
 body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#ffffff;border-top:1px solid #d5dedd;padding:6px 4px calc(6px + env(safe-area-inset-bottom));font-family:'Source Sans 3',system-ui,sans-serif}
-.tabbar>a,.tabbar summary{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;font-size:12px;font-weight:600;color:#1d2a2e !important;text-decoration:none;cursor:pointer;list-style:none}
+.tabbar>a,.tabbar summary{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;font-size:12px;line-height:1.15;text-align:center;font-weight:600;color:#1d2a2e !important;text-decoration:none;cursor:pointer;list-style:none}
 .tabbar summary::-webkit-details-marker{display:none}
 .tabbar details{flex:1;display:flex}
 .tabbar details>summary{width:100%}
@@ -68,14 +68,14 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <span style="color: #5b6b70; font-size: 15px; letter-spacing: 0.02em">23 avenue Jamin · 94340 Joinville-le-Pont</span>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 1.1">Le conseil syndical vous informe</h1>
 <p style="margin: 0; color: #5b6b70; max-width: 62ch">Ce que fait le conseil syndical, le suivi des incidents, les réunions et l’avancement de la rénovation.</p>
-<span style="color: #5b6b70; font-size: 14px">Dernière mise à jour : 25 décembre 2026</span>
+<span style="color: #5b6b70; font-size: 14px">Dernière mise à jour : 26 décembre 2026</span>
 </div>
 </header>
 
 <nav id="sommaire" aria-label="Sections" style="background: #f3f5f4; border-bottom: 1px solid #d5dedd">
 <div style="max-width: 1040px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 8px">
 <a href="#signaler" style="text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px; background: #1f6f66; color: #ffffff">Signaler un incident</a>
-<a href="#journal" style="text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px; background: #ffffff; color: #1d2a2e; border: 1px solid #d5dedd">Journal du CS</a>
+<a href="#journal" style="text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px; background: #ffffff; color: #1d2a2e; border: 1px solid #d5dedd">Au-delà des réunions</a>
 <a href="#incidents" style="text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px; background: #ffffff; color: #1d2a2e; border: 1px solid #d5dedd">Suivi des incidents</a>
 <a href="#reunions" style="text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px; background: #ffffff; color: #1d2a2e; border: 1px solid #d5dedd">Réunions du CS</a>
 <a href="#equipe" style="text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px; background: #ffffff; color: #1d2a2e; border: 1px solid #d5dedd">Qui fait quoi</a>
@@ -86,7 +86,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </nav>
 <nav class="tabbar" aria-label="Navigation">
 <a href="#signaler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>Signaler</a>
-<a href="#journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8"/></svg>Journal</a>
+<a href="#journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8"/></svg>Au-delà des réunions</a>
 <a href="#incidents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Incidents</a>
 <a href="suivi.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Dossiers</a>
 <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>Plus</summary><div class="scrim" onclick="this.closest('details').removeAttribute('open')"></div><div class="panel"><button type="button" class="x" aria-label="Fermer le menu" onclick="this.closest('details').removeAttribute('open')">×</button><a href="#reunions" onclick="this.closest('details').removeAttribute('open')">Réunions du CS</a><a href="#equipe" onclick="this.closest('details').removeAttribute('open')">Qui fait quoi</a><a href="#participer" onclick="this.closest('details').removeAttribute('open')">S'impliquer dans la copro</a><a href="#echanger" onclick="this.closest('details').removeAttribute('open')">Échanger</a></div></details>
@@ -141,8 +141,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </section>
 
 <section id="journal" style="display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px">Journal du conseil syndical</h2>
-<p style="margin: 0; color: #5b6b70">Ce que le conseil syndical a fait, du plus récent au plus ancien.</p>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px">Au-delà des réunions</h2>
+<p style="margin: 0; color: #5b6b70">Ce que le conseil syndical fait en dehors de ses réunions (rendez-vous, webinaires, salon, recherches), du plus récent au plus ancien.</p>
 <div style="background: #ffffff; border: 1px solid #d5dedd; border-radius: 12px; overflow: hidden">
 <div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
 <span style="flex: 0 0 120px; font-weight: 600; color: #1f6f66">17 décembre 2026</span>
@@ -157,10 +157,6 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <div style="flex: 1 1 400px"><strong>Salon de la copropriété et de l’habitat</strong><br><span style="color: #5b6b70">Paris, porte de Versailles. Présence d’un membre du conseil syndical.</span></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
-<span style="flex: 0 0 120px; font-weight: 600; color: #1f6f66">27 août 2026</span>
-<div style="flex: 1 1 400px"><strong>Rendez-vous avec Ithaque, bureau d’assistance à maîtrise d’ouvrage</strong><br><span style="color: #5b6b70">Rencontre d’un second bureau d’AMO, pour comparer deux offres.</span></div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
 <span style="flex: 0 0 120px; font-weight: 600; color: #1f6f66">17 juillet 2026</span>
 <div style="flex: 1 1 400px"><strong>Réunion avec l’architecte</strong><br><span style="color: #5b6b70">Actualisation de l’estimatif de la rénovation de la copropriété.</span></div>
 </div>
@@ -172,13 +168,9 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <span style="flex: 0 0 120px; font-weight: 600; color: #1f6f66">23 juin 2026</span>
 <div style="flex: 1 1 400px"><strong>Webinaire bâti ancien (ALEC MVE de Lyon)</strong><br><span style="color: #5b6b70">Façades anciennes, enduits à la chaux et stratégies de rénovation énergétique adaptées aux bâtiments en briques.</span></div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px; border-bottom: 1px solid #d5dedd">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px">
 <span style="flex: 0 0 120px; font-weight: 600; color: #1f6f66">16 juin 2026</span>
 <div style="flex: 1 1 400px"><strong>Veille sur le bâti ancien</strong><br><span style="color: #5b6b70">Recensement de ressources (études Hygroba et Humibatex, cahier Briques) et visionnage d’un webinaire sur le bâti ancien.</span></div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 22px">
-<span style="flex: 0 0 120px; font-weight: 600; color: #1f6f66">2 juin 2026</span>
-<div style="flex: 1 1 400px"><strong>Réunion avec MVE / France Rénov’ (visio)</strong><br><span style="color: #5b6b70">Présentation de MVE (mission copropriété). Le volet financier peut être réalisé gratuitement par MVE, qui peut aussi venir sur place. Cahier des charges pour la maîtrise d’œuvre et l’AMO disponible sur Coach Copro.</span></div>
 </div>
 </div>
 </section>
